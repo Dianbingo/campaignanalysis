@@ -1,0 +1,834 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>从《盛世天下》互动影游火出圈｜看内容制作与交互玩法趋势</title>
+  <style>
+    :root {
+      --bg: #f6f8fc;
+      --panel: #ffffff;
+      --soft: #fafbff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --line: #e5e7eb;
+      --brand: #7c3aed;
+      --brand-bg: #f3e8ff;
+      --blue: #2563eb;
+      --blue-bg: #eff6ff;
+      --green: #047857;
+      --green-bg: #ecfdf5;
+      --amber: #b45309;
+      --amber-bg: #fffbeb;
+      --shadow: 0 12px 30px rgba(15, 23, 42, 0.06);
+      --max: 1180px;
+      --radius: 24px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top left, #f5f3ff 0%, rgba(245,243,255,0) 26%),
+        radial-gradient(circle at top right, #eff6ff 0%, rgba(239,246,255,0) 22%),
+        var(--bg);
+      line-height: 1.58;
+    }
+    .wrap { max-width: var(--max); margin: 0 auto; padding: 20px 16px 60px; }
+    .hero, .card, .section, .summary-box, .photo-card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow);
+      border-radius: 28px;
+    }
+    .hero { padding: 24px; overflow: hidden; }
+    .hero-grid, .grid-2, .grid-3, .feature-grid, .spread-grid, .metrics, .img-row { display: grid; gap: 12px; }
+    .hero-grid { grid-template-columns: 1.08fr 0.92fr; align-items: center; }
+    .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid-3, .feature-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .spread-grid { grid-template-columns: 1.05fr 0.95fr; }
+    .metrics { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .img-row { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .chip, .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      border-radius: 999px;
+    }
+    .chip { padding: 5px 10px; background: var(--brand-bg); color: var(--brand); margin-bottom: 10px; }
+    .pill { padding: 4px 9px; margin-bottom: 8px; }
+    .pill.blue { color: var(--blue); background: var(--blue-bg); }
+    .pill.green { color: var(--green); background: var(--green-bg); }
+    .pill.amber { color: var(--amber); background: var(--amber-bg); }
+    .pill.red { color: #dc2626; background: #fef2f2; }
+    h1, h2, h3, h4 { line-height: 1.22; margin: 0 0 8px; }
+    h1 { font-size: 34px; letter-spacing: -0.02em; }
+    h2 { font-size: 28px; }
+    h3 { font-size: 20px; }
+    h4 { font-size: 16px; }
+    p { margin: 6px 0; }
+    .lead { font-size: 17px; color: #374151; }
+    .summary-box {
+      margin-top: 12px;
+      padding: 12px 14px;
+      background: linear-gradient(180deg, #ffffff, #f6fbff);
+      border-color: #dbeafe;
+    }
+    .tagline { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .tagline span {
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.86);
+      border: 1px solid var(--line);
+      font-size: 13px;
+      color: #4b5563;
+    }
+    .photo-card {
+      margin: 0;
+      overflow: hidden;
+      background: #fff;
+    }
+    .photo-card img { display: block; width: 100%; height: auto; }
+    .photo-card figcaption { padding: 7px 10px 9px; font-size: 12px; color: #4b5563; }
+    .nav {
+      position: sticky;
+      top: 12px;
+      z-index: 10;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 12px;
+      margin: 18px 0 8px;
+      background: rgba(255,255,255,0.9);
+      border: 1px solid rgba(229,231,235,0.95);
+      border-radius: 18px;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 6px 18px rgba(15,23,42,0.04);
+    }
+    .nav a {
+      text-decoration: none;
+      font-size: 13px;
+      color: #4b5563;
+      padding: 7px 12px;
+      border-radius: 999px;
+      background: #fafafa;
+      border: 1px solid var(--line);
+    }
+    .nav a:hover { background: #f5f3ff; color: var(--brand); }
+    .section { padding: 18px; margin-top: 18px; }
+    .section-head { display: flex; align-items: end; justify-content: space-between; gap: 14px; margin-bottom: 12px; }
+    .section-head > div { display: inline-flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .section-head p { max-width: 760px; color: var(--muted); }
+    .metric {
+      position: relative;
+      overflow: hidden;
+      min-height: 120px;
+      padding: 14px;
+      border-radius: 20px;
+      border: 1px solid var(--line);
+      background: #fff;
+    }
+    .metric::after {
+      content: "";
+      position: absolute;
+      inset: auto -24px -34px auto;
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, rgba(124,58,237,0.12), rgba(37,99,235,0.08));
+    }
+    .label { color: var(--muted); font-size: 12px; margin-bottom: 5px; }
+    .num { font-size: 28px; font-weight: 800; letter-spacing: -0.03em; color: #111827; margin-bottom: 5px; }
+    .desc, .small { font-size: 14px; color: #4b5563; }
+    .small { font-size: 13px; color: var(--muted); }
+    .feature-card, .spread-card {
+      padding: 14px;
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      background: #fff;
+    }
+    .feature-card strong, .spread-card strong { color: #111827; }
+    .feature-card ul, .spread-card ul { margin: 8px 0 0 18px; padding: 0; }
+    .feature-card li, .spread-card li { margin: 6px 0; }
+    .insight-list { display: flex; flex-direction: column; gap: 12px; }
+    .highlight-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; align-items: stretch; }
+    .highlight-grid .insight-card { grid-template-columns: 1fr; }
+    .insight-card {
+      display: grid;
+      grid-template-columns: 1.02fr 0.98fr;
+      gap: 16px;
+      padding: 16px;
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      background: linear-gradient(180deg, #ffffff, #fcfcff);
+    }
+    .insight-no {
+      display: inline-flex;
+      margin-bottom: 12px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--brand);
+      background: var(--brand-bg);
+    }
+    .insight-card h3 {
+      font-size: 22px;
+      margin-bottom: 6px;
+      letter-spacing: -0.02em;
+    }
+    .insight-summary {
+      margin: 0 0 10px;
+      font-size: 14px;
+      color: #374151;
+    }
+    .insight-points {
+      margin: 0;
+      padding-left: 20px;
+      color: #4b5563;
+    }
+    .insight-points li { margin: 5px 0; }
+    .insight-media {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+    /* 单张图/视频时占满整行 */
+    .insight-media > :only-child {
+      grid-column: 1 / -1;
+    }
+    .insight-media .photo-card { border-radius: 18px; }
+    .insight-note {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 16px;
+      background: #f9fafb;
+      border: 1px dashed #d1d5db;
+      font-size: 13px;
+      color: #6b7280;
+    }
+    .focus-box {
+      padding: 14px 16px;
+      border-radius: 16px;
+      border: 1px dashed #d1d5db;
+      background: #f9fafb;
+      color: #4b5563;
+    }
+    .flow {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .node {
+      position: relative;
+      min-height: 100px;
+      padding: 10px 10px;
+      border-radius: 16px;
+      border: 1px solid var(--line);
+      background: #fff;
+    }
+    .node:not(:last-child)::after {
+      content: "→";
+      position: absolute;
+      right: -12px;
+      top: calc(50% - 12px);
+      color: var(--brand);
+      font-size: 24px;
+      font-weight: 700;
+    }
+    /* 纵向链路图：用于玩梗自传播飞轮 */
+    .vflow { display: flex; flex-direction: column; }
+    .vnode {
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: 1px solid var(--line);
+      background: #fff;
+      border-left: 4px solid var(--brand);
+    }
+    .vnode h4 { font-size: 15px; margin: 0 0 4px; letter-spacing: -0.01em; }
+    .vnode p { font-size: 12px; color: #6b7280; margin: 0; line-height: 1.5; }
+    .varrow {
+      text-align: center;
+      color: var(--brand);
+      font-size: 20px;
+      font-weight: 700;
+      line-height: 1;
+      padding: 5px 0;
+    }
+    .vnode-loop {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: #f9fafb;
+      border: 1px dashed #d1d5db;
+      font-size: 12px;
+      color: #6b7280;
+      text-align: center;
+    }
+    .vid-cap { font-size: 11px; color: #6b7280; margin-top: 6px; line-height: 1.4; }
+    a.text-entry {
+      display: block;
+      margin-top: 10px;
+      padding: 18px 16px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #f5f3ff, #eef2ff);
+      border: 1px solid #e0e7ff;
+      text-align: center;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform .15s ease, box-shadow .15s ease;
+    }
+    a.text-entry:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(109,40,217,.18);
+    }
+    .text-entry .entry-title {
+      font-size: 20px;
+      font-weight: 800;
+      color: #1e1b4b;
+      letter-spacing: 0.02em;
+    }
+    .text-entry .entry-play {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #6d28d9;
+    }
+    .text-entry .entry-play::before {
+      content: "▶";
+      font-size: 11px;
+    }
+    .quote {
+      margin-top: 14px;
+      padding: 14px 16px;
+      border-radius: 20px;
+      background: linear-gradient(180deg, #ffffff, #fbf8ff);
+      border: 1px solid #e9d5ff;
+      color: #5b21b6;
+      font-weight: 600;
+    }
+    .footnote {
+      margin-top: 16px;
+      font-size: 13px;
+      color: #6b7280;
+    }
+    /* === Part 1 现象级数据 === */
+    .data-hero {
+      display: grid;
+      grid-template-columns: 1fr 0.95fr;
+      gap: 16px;
+      align-items: start;
+      margin-bottom: 14px;
+    }
+    .data-hero-title {
+      font-size: 22px;
+      line-height: 1.3;
+      letter-spacing: -0.02em;
+      color: #111827;
+      margin-bottom: 10px;
+    }
+    .data-hero-desc {
+      font-size: 14px; color: #4b5563; line-height: 1.6;
+    }
+    .data-cards {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .data-card {
+      position: relative;
+      padding: 14px 14px;
+      border-radius: 20px;
+      border: 1px solid var(--line);
+      background: #fff;
+      overflow: hidden;
+    }
+    .data-card::after {
+      content: ""; position: absolute; bottom: -20px; right: -20px;
+      width: 80px; height: 80px; border-radius: 50%; opacity: 0.5;
+    }
+    .data-card:nth-child(1)::after { background: rgba(124,58,237,0.08); }
+    .data-card:nth-child(2)::after { background: rgba(37,99,235,0.08); }
+    .data-card:nth-child(3)::after { background: rgba(4,120,87,0.08); }
+    .data-card:nth-child(4)::after { background: rgba(180,83,9,0.08); }
+    .data-label { font-size: 12px; color: #9ca3af; margin-bottom: 5px; font-weight: 600; }
+    .data-value { font-size: 24px; font-weight: 800; letter-spacing: -0.03em; color: #111827; line-height: 1.2; margin-bottom: 5px; }
+    .data-detail { font-size: 12px; color: #6b7280; line-height: 1.5; }
+    .charts-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px; }
+    .chart-panel {
+      padding: 14px; border-radius: 20px; border: 1px solid var(--line); background: #fff;
+      overflow: visible;
+    }
+    .chart-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+    .chart-head h4 { font-size: 17px; color: #111827; margin: 0; }
+    .chart-hint { font-size: 12px; color: #9ca3af; }
+    /* bar chart — 重做，参照参考截图风格 */
+    .bar-chart {
+      display: flex; align-items: flex-end; justify-content: center; gap: 28px;
+      height: 200px; padding: 34px 10px 32px; position: relative;
+      overflow: visible;
+    }
+    .y-tick {
+      position: absolute; left: 0; font-size: 11px; color:#9ca3af;
+    }
+    .y-tick-t { top: 0; }
+    .y-tick-m { top: calc(50% + 6px); }
+    .y-tick-b { bottom: 34px; }
+    .bar-col { display: flex; flex-direction: column; align-items: center; gap: 6px; flex-shrink: 0; }
+    .bar {
+      width: 64px; border-radius: 10px 10px 6px 6px; position: relative;
+      display: flex; align-items: flex-start; justify-content: center; padding-top: 6px;
+    }
+    .bar-purple { background: linear-gradient(180deg,#a78bfa,#7c3aed); }
+    .bar-blue   { background: linear-gradient(180deg,#60a5fa,#2563eb); }
+    .bar-green  { background: linear-gradient(180deg,#34d399,#047857); }
+    .bar-val {
+      font-size: 15px; font-weight: 800; color: #111827; white-space: nowrap;
+      position: absolute; top: -26px; left: 50%; transform: translateX(-50%);
+    }
+    .bar-name { font-size: 12px; color: #4b5563; text-align: center; white-space: nowrap; }
+    .chart-legend { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; font-size: 10px; }
+    .legend-item { display: flex; align-items: center; gap: 5px; color: #6b7280; }
+    .dot { width: 10px; height: 10px; border-radius: 3px; flex-shrink: 0; }
+    .dot-p { background: #7c3aed; } .dot-b { background: #2563eb; } .dot-g { background: #047857; }
+    /* phenomenon diagram */
+    .pheno-diagram { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 6px 0; }
+    .pheno-row { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+    .pheno-bubble {
+      padding: 14px 18px; border-radius: 16px; font-size: 13px; font-weight: 700;
+      text-align: center; line-height: 1.45; max-width: 150px; border: 2px solid transparent;
+    }
+    .pheno-steam   { background:#eff6ff; color:#2563eb; border-color:#bfdbfe; }
+    .pheno-overseas{ background:#fdf4ff; color:#a21caf; border-color:#f5d0fe; }
+    .pheno-social  { background:#ecfdf5; color:#047857; border-color:#a7f3d0; }
+    .pheno-center {
+      width:84px; height:84px; border-radius:50%;
+      background:linear-gradient(135deg,#7c3aed,#a78bfa); color:#fff;
+      font-size:15px; font-weight:800; display:flex; align-items:center; justify-content:center;
+      box-shadow:0 8px 24px rgba(124,58,237,0.25); z-index:1;
+    }
+    .pheno-lines { position:relative; width:320px; height:60px; }
+    .pheno-line { position:absolute; width:120px; height:2px; top:0; }
+    .pheno-line-1{ left:0; transform:rotate(-25deg); transform-origin:right; background:#2563eb; }
+    .pheno-line-2{ right:0; transform:rotate(25deg); transform-origin:left; background:#a21caf; }
+    .pheno-line-3{ left:100px; background:#047857; }
+    .key-point {
+      margin-top:10px; padding:10px 14px; border-radius:16px;
+      background:#fafafa; border:1px dashed #d1d5db; font-size:14px; color:#374151; line-height:1.65;
+    }
+    @media (max-width: 1080px) {
+      .metrics, .feature-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .data-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .insight-card { grid-template-columns: 1fr; }
+      .flow { grid-template-columns: 1fr; }
+      .node:not(:last-child)::after { content: "↓"; right: auto; left: calc(50% - 8px); top: auto; bottom: -18px; }
+      .charts-row { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 920px) {
+      .hero-grid, .grid-2, .grid-3, .feature-grid, .spread-grid, .metrics, .img-row, .insight-media, .highlight-grid { grid-template-columns: 1fr; }
+      .data-hero { grid-template-columns: 1fr; }
+      h1 { font-size: 34px; }
+      .insight-card h3 { font-size: 22px; }
+      .section-head { display: block; }
+    }
+    @media (max-width: 640px) {
+      .wrap { padding: 14px 12px 56px; }
+      .hero { padding: 18px; }
+      .nav { position: static; }
+      h1 { font-size: 26px; }
+      h2 { font-size: 20px; }
+      .num { font-size: 28px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <section class="hero" id="cover">
+      <div class="hero-grid">
+        <div>
+          <div class="chip">案例观察</div>
+          <h1>从《盛世天下》互动影游火出圈<br>看内容制作与交互玩法趋势</h1>
+          <p class="lead">《盛世天下》是由 New One Studio 研发、腾讯游戏发行的真人互动影游，以武则天早年经历为蓝本，通过真人实拍、多分支叙事与宫廷权谋题材，把观剧体验、角色代入和互动选择结合在一起。作品先后推出《媚娘篇》与《女帝篇》，并在销量、榜单与社媒讨论上形成破圈效应。</p>
+        </div>
+        <figure class="photo-card">
+          <img src="shengshi_images/qpic_1.jpg" alt="《盛世天下》公开宣传图" />
+          <figcaption>公开宣传图：作品一开始就把“古风权谋 + 群像 + 主角中心”的情绪包装打得很满，这也是它的第一层吸引力。</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <nav class="nav">
+      <a href="#cover">标题页</a>
+      <a href="#phenomenon">现象级信号</a>
+      <a href="#highlights">游戏亮点</a>
+      <a href="#insight">内容洞察</a>
+      <a href="#controversy">游戏争议</a>
+    </nav>
+
+    <section class="section" id="phenomenon">
+      <div class="section-head">
+        <div>
+          <span class="pill blue">Part 1</span>
+          <h2>现象级信号</h2>
+        </div>
+      </div>
+
+      <!-- 标题 + 副标题 -->
+      <div class="data-hero">
+        <div>
+          <h3 class="data-hero-title">它不是普通爆款，而是一个"品类事件"</h3>
+        </div>
+      </div>
+
+      <!-- 4 张数据卡片 -->
+      <div class="data-cards">
+        <div class="data-card">
+          <div class="data-label">全系列销量</div>
+          <div class="data-value">500万套+</div>
+        </div>
+        <div class="data-card">
+          <div class="data-label">全球化覆盖</div>
+          <div class="data-value">9种语言</div>
+          <p class="data-detail">新华社报道提及 9 种语言版本，说明其出海并非边缘分发。</p>
+        </div>
+        <div class="data-card">
+          <div class="data-label">内容体量</div>
+          <div class="data-value">1200分钟</div>
+          <p class="data-detail">媒体与团队访谈提到整部作品总时长约 1200 分钟。</p>
+        </div>
+        <div class="data-card">
+          <div class="data-label">互动密度</div>
+          <div class="data-value">400+互动</div>
+          <p class="data-detail">叠加 100+ 结局，形成极强复玩动机。</p>
+        </div>
+      </div>
+
+      <!-- 图表行：热度概览图 + 现象感配图 -->
+      <div class="charts-row">
+        <!-- 左：柱状图 -->
+        <div class="chart-panel">
+          <div class="chart-head">
+            <h4>热度概览图</h4>
+            <span class="chart-hint">公开报道数据可视化</span>
+          </div>
+          <div class="bar-chart">
+            <span class="y-tick y-tick-t">6亿</span>
+            <span class="y-tick y-tick-m">3亿</span>
+            <span class="y-tick y-tick-b">0</span>
+            <div class="bar-col">
+              <div class="bar bar-purple" style="height:78px;"><span class="bar-val">2.9亿</span></div>
+              <span class="bar-name">微博阅读</span>
+            </div>
+            <div class="bar-col">
+              <div class="bar bar-purple" style="height:82px;"><span class="bar-val">3亿+</span></div>
+              <span class="bar-name">小红书浏览</span>
+            </div>
+            <div class="bar-col">
+              <div class="bar bar-blue" style="height:144px;"><span class="bar-val">5.8亿</span></div>
+              <span class="bar-name">抖音播放</span>
+            </div>
+            <div class="bar-col">
+              <div class="bar bar-green" style="height:44px;"><span class="bar-val">9</span></div>
+              <span class="bar-name">语言版本</span>
+            </div>
+          </div>
+          <div class="chart-legend">
+            <span class="legend-item"><span class="dot dot-p"></span>微博超 2.9 亿阅读</span>
+            <span class="legend-item"><span class="dot dot-p"></span>小红书超 3 亿浏览</span>
+            <span class="legend-item"><span class="dot dot-b"></span>抖音超 5.8 亿播放</span>
+            <span class="legend-item"><span class="dot dot-g"></span>9 种语言版本</span>
+          </div>
+        </div>
+        <!-- 右：App Store 榜单 TOP1 宣传图 -->
+        <div class="chart-panel">
+          <div class="chart-head">
+            <h4>榜单＋出海</h4>
+            <span class="chart-hint">多地区 App Store 付费榜 TOP1</span>
+          </div>
+          <figure class="photo-card" style="border-radius:16px; border:none; box-shadow:none;">
+            <img src="shengshi_images/appstore_ranking_top1.jpg" alt="《盛世天下》多地区 App Store 榜单 TOP1" />
+            <figcaption>作品在 App Store 连续霸榜：中国大陆、港澳台、韩国、新加坡等多地付费下载榜 TOP1，是互动影游品类罕见的跨区域榜单表现。</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="highlights">
+      <div class="section-head">
+        <div>
+          <span class="pill blue">Part 2</span>
+          <h2>游戏亮点</h2>
+        </div>
+      </div>
+
+      <div class="highlight-grid">
+        <article class="insight-card">
+          <div>
+            <div class="insight-no">01</div>
+            <h3>填补市场空白，打开女性向赛道</h3>
+            <p class="insight-summary">聚焦女性向互动影游空白市场，以成熟题材 + 互动玩法切入，精准承接长期存在的用户需求。</p>
+            <ul class="insight-points">
+              <li>女性向互动影游竞争相对有限。</li>
+              <li>宫廷题材如《甄嬛传》长期验证市场需求。</li>
+              <li>女帝成长、权谋设定代入感强，更容易形成情绪投入与角色投射。</li>
+            </ul>
+          </div>
+          <div>
+            <div class="insight-media">
+              <figure class="photo-card">
+                <img src="shengshi_images/card01_male_case_2.jpg" alt="《完蛋！我被美女包围了！》公开画面" />
+              </figure>
+            </div>
+          </div>
+        </article>
+
+        <!-- 卡片 02 -->
+        <article class="insight-card">
+          <div>
+            <span class="pill green">亮点 02</span>
+            <h3>影视级服道/制作，高品质呈现</h3>
+            <p class="insight-desc">高规格制作构建真实可信的宫廷世界，持续提升沉浸感。</p>
+            <ul>
+              <li>近 3 年研发，超 100 天实拍</li>
+              <li>1500 分钟剧情，30 万字剧本</li>
+              <li>历史细节高度考究</li>
+              <li>传统文化自然融入玩法</li>
+            </ul>
+          </div>
+          <div>
+            <div class="insight-media">
+              <figure class="photo-card" style="width:100%;">
+                <video controls poster="" style="width:100%; border-radius:16px; background:#111; display:block;" preload="metadata">
+                  <source src="shengshi_images/card02_production_video.mp4" type="video/mp4" />
+                  您的浏览器不支持视频播放。
+                </video>
+              </figure>
+            </div>
+          </div>
+        </article>
+
+        <!-- 卡片 03 -->
+        <article class="insight-card">
+          <div>
+            <span class="pill blue">亮点 03</span>
+            <h3>演员演技颜值在线，强化沉浸体验</h3>
+            <p class="insight-desc">真人演绎兼顾视觉吸引力与情绪感染力，进一步放大剧情体验。</p>
+            <ul>
+              <li>演员颜值整体在线</li>
+              <li>演技自然，情绪表达细腻</li>
+              <li>人物塑造鲜明立体</li>
+              <li>增强角色代入感</li>
+            </ul>
+          </div>
+          <div>
+            <div class="insight-media">
+              <figure class="photo-card" style="width:100%;">
+                <video controls poster="" style="width:100%; border-radius:16px; background:#111; display:block;" preload="metadata">
+                  <source src="shengshi_images/card03_actors_video.mp4" type="video/mp4" />
+                  您的浏览器不支持视频播放。
+                </video>
+              </figure>
+            </div>
+          </div>
+        </article>
+
+        <!-- 卡片 04 -->
+        <article class="insight-card">
+          <div>
+            <span class="pill green">亮点 04</span>
+            <h3>创新玩法，打破"看"与"玩"的界限</h3>
+            <p class="insight-desc">互动选择贯穿剧情，让玩家真正参与故事发展。</p>
+            <ul>
+              <li>多分支、多结局设计</li>
+              <li>QTE / 血条等游戏交互融入演出</li>
+              <li>玩家持续影响剧情走向</li>
+              <li>增加移动端游戏路径，降低门槛</li>
+            </ul>
+          </div>
+          <div>
+            <div class="insight-media">
+              <figure class="photo-card" style="width:100%;">
+                <video controls poster="" style="width:100%; border-radius:16px; background:#111; display:block;" preload="metadata">
+                  <source src="shengshi_images/card04_video.mp4" type="video/mp4" />
+                  您的浏览器不支持视频播放。
+                </video>
+              </figure>
+            </div>
+          </div>
+        </article>
+
+        <!-- 卡片 05 -->
+        <article class="insight-card">
+          <div>
+            <span class="pill amber">亮点 05</span>
+            <h3>社交裂变，从游戏到文化现象</h3>
+            <p class="insight-desc">分享、讨论与二创持续发酵，推动内容破圈传播。</p>
+            <ul>
+              <li>多结局激发分享欲</li>
+              <li>剧情天然适合短视频传播</li>
+              <li>评论、直播共同参与互动</li>
+              <li>UGC 持续放大传播声量</li>
+            </ul>
+          </div>
+          <div>
+            <div class="insight-media">
+              <figure class="photo-card" style="width:100%;">
+                <img src="shengshi_images/card05_social_grid.jpg" alt="社媒内容矩阵截图" />
+              </figure>
+            </div>
+          </div>
+        </article>
+
+        <!-- 卡片 06 -->
+        <article class="insight-card">
+          <div>
+            <span class="pill blue">亮点 06</span>
+            <h3>高品质影视与"短剧逻辑"融合</h3>
+            <p class="insight-desc">电影品质结合短剧节奏，兼顾沉浸感与快节奏爽感。</p>
+            <ul>
+              <li>电影级视听表现</li>
+              <li>高密度冲突与反转</li>
+              <li>高频反馈保持节奏</li>
+              <li>长内容依然紧凑易追</li>
+            </ul>
+          </div>
+          <div>
+            <div class="insight-media">
+              <video controls poster="" style="width:100%; border-radius:16px; background:#111;" preload="metadata">
+                <source src="shengshi_images/card06_trailer.mp4" type="video/mp4" />
+                您的浏览器不支持视频播放。
+              </video>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="insight">
+      <div class="section-head">
+        <div>
+          <span class="pill blue">Part 3</span>
+          <h2>内容/形式洞察：从"会火"到"为什么能持续火"</h2>
+        </div>
+      </div>
+
+      <span class="pill amber" style="display:inline-block; margin-bottom:14px;">01 内容方向</span>
+
+      <!-- 内容方向 A：现代情绪选项 -->
+      <article class="insight-card" style="grid-template-columns:2fr 1fr;">
+        <div>
+          <span class="pill blue">A · 现代情绪代入</span>
+          <h3>融入意想不到、贴近现代情绪的选项</h3>
+          <p class="insight-desc">把现代人的情绪写进古代机制，让古代故事被当代人共情。选项设计不设无意义项，常把现代人的情绪、吐槽、表达欲写进了机制里。这类设计来自前期用户调研：清楚现代人在意什么，让玩家在游戏的互动中有新奇体验。</p>
+        </div>
+        <div>
+          <div class="insight-media">
+            <video controls poster="" style="width:100%; border-radius:16px; background:#111;" preload="metadata">
+              <source src="shengshi_images/card03_content_emotion.mp4" type="video/mp4" />
+              您的浏览器不支持视频播放。
+            </video>
+          </div>
+        </div>
+      </article>
+
+      <!-- 内容方向 B：玩梗与抽象 -->
+      <article class="insight-card" style="margin-top:14px; grid-template-columns:2fr 1fr;">
+        <div>
+          <span class="pill amber">B · 玩梗与抽象</span>
+          <h3>产品内预埋梗点，形成自传播飞轮</h3>
+          <p class="insight-desc">不是等用户玩完再二创，而是在内容生产阶段就预埋梗点，让作品自带传播基因。从"开了个龙眼""桂花羹""我怀了礼治的孩子"等名梗出发，经由试玩放大、切片二创、路人入坑，再反哺出新梗，构成持续运转的闭环。</p>
+
+          <!-- 飞轮链路图 -->
+          <div style="margin-top:10px;">
+            <img src="shengshi_images/card03_meme_flow.png" alt="自传播飞轮链路图" style="width:100%; border-radius:12px;" />
+          </div>
+        </div>
+        <div>
+          <video controls poster="" style="width:100%; border-radius:16px; background:#111;" preload="metadata">
+            <source src="shengshi_images/card03_meme_flywheel.mp4" type="video/mp4" />
+            您的浏览器不支持视频播放。
+          </video>
+        </div>
+      </article>
+
+      <!-- 内容方向 C：群像角色立体 -->
+      <article class="insight-card" style="margin-top:14px; grid-template-columns:2fr 1fr;">
+        <div>
+          <span class="pill green">C · 群像角色立体</span>
+          <h3>极其丰满、立体的群像塑造，促进玩家情感投入</h3>
+          <p class="insight-desc">以极其丰满、立体的群像塑造出圈，几乎每个角色都有完整的动机和人物弧光，打破了传统宫斗剧脸谱化的设定。玩家不再只是旁观者，而是被角色命运牵动，形成强烈的情感投入。</p>
+        </div>
+        <div>
+          <video controls poster="" style="width:100%; border-radius:16px; background:#111;" preload="metadata">
+            <source src="shengshi_images/card06_ensemble_video.mp4" type="video/mp4" />
+            您的浏览器不支持视频播放。
+          </video>
+        </div>
+      </article>
+
+      <span class="pill amber" style="display:inline-block; margin:18px 0 14px;">02 形式方向</span>
+
+      <!-- 形式方向：AI 提效与精品真人路线 -->
+      <article class="insight-card" style="grid-template-columns:2fr 1fr;">
+        <div>
+          <span class="pill blue">AI 与精品路线</span>
+          <h3>AI 提升生产力，但《盛世天下》本质仍是精品真人路线</h3>
+          <p class="insight-desc">成功标志市场已打开，而 AI 正在重写成本结构。互动影游不是小众实验，而是已具备千万级销量的广泛市场。</p>
+          <p class="insight-desc">《盛世天下》也运用了 AI 提效（如部分文案 / 片段辅助生成），但核心仍是 4K 实拍、盛唐美学服化道、真人演技的精品真人路线。</p>
+          <p class="insight-desc">在当今时代，AI 正在改变成本结构：周期从半年压到数天到数周；剧本、分支、场景、角色可由 AI 辅助生成。</p>
+        </div>
+        <div>
+          <video controls poster="" style="width:100%; border-radius:16px; background:#111; margin-bottom:10px;" preload="metadata">
+            <source src="shengshi_images/card03_form_1.mp4" type="video/mp4" />
+            您的浏览器不支持视频播放。
+          </video>
+          <a class="text-entry" href="shengshi_images/card03_form_2.mp4" target="_blank" rel="noopener">
+            <div class="entry-title">魔法学院恋爱日记</div>
+            <span class="entry-play">点击观看视频</span>
+          </a>
+        </div>
+      </article>
+    </section>
+
+    <section class="section" id="controversy">
+      <div class="section-head">
+        <div>
+          <span class="pill red">Part 4</span>
+          <h2>游戏争议：热度之外，它也面临真实的质疑</h2>
+        </div>
+      </div>
+
+      <div class="spread-grid">
+        <div class="spread-card">
+          <span class="pill amber">争议 01</span>
+          <h3>“自由选择” vs “既定叙事”的结构性矛盾</h3>
+          <ul>
+            <li>宣称上百种结局，实则大量是重复的死亡场景，真正推进的主线选项往往只有一条，选错即死。</li>
+            <li>“本质更像一个巨型视频播放器”，互动感偏弱。</li>
+            <li>为回归历史主线而强行收束剧情，让“选择”本身的意义被削弱。</li>
+          </ul>
+        </div>
+
+        <div class="spread-card">
+          <span class="pill amber">争议 02</span>
+          <h3>剧情逻辑与“名不副实”的批评</h3>
+          <ul>
+            <li>顶着“女帝篇”的名号，却重后宫情爱，被批“配不上女帝的标题”。</li>
+            <li>存在明显逻辑 bug 和结构性删减。</li>
+            <li>主线结局只有一个加冕仪式，被指敷衍。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </div>
+</body>
+</html>
